@@ -15,4 +15,5 @@ public class OrderDTO {
     private LocalDateTime orderDate;
     private CustomerDTO customer; 
     private List<OrderItemDTO> orderItems;
+    private Double total;
 }

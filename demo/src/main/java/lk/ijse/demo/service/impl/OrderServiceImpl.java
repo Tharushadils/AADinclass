@@ -182,6 +182,7 @@ public class OrderServiceImpl implements OrderService {
         dto.setOrderDate(order.getOrderDate());
 
 
+        Double orderTotal = 0.0;
         if (order.getCustomer() != null) {
             Customer customer = order.getCustomer();
             CustomerDTO customerDTO = new CustomerDTO();
@@ -192,16 +193,23 @@ public class OrderServiceImpl implements OrderService {
             dto.setCustomer(customerDTO);
         }
 
-        if (order.getOrderItems() != null) {
+
+        if (order.getOrderItems() != null && !order.getOrderItems().isEmpty()) {
             List<OrderItemDTO> itemDTOList = new ArrayList<>();
+
             for (OrderItem oi : order.getOrderItems()) {
                 OrderItemDTO oiDTO = new OrderItemDTO();
-                oiDTO.setItemId(oi.getItem() != null ? oi.getItem().getItemId() : null);
                 oiDTO.setQuantity(oi.getQuantity());
                 oiDTO.setUnitPrice(oi.getUnitPrice());
 
+                Double itemSubTotal = oi.getUnitPrice() * oi.getQuantity();
+                orderTotal += itemSubTotal;
+
+
                 if (oi.getItem() != null) {
                     Item item = oi.getItem();
+                    oiDTO.setItemId(item.getItemId());
+
                     ItemDTO itemDTO = new ItemDTO();
                     itemDTO.setId(item.getItemId());
                     itemDTO.setItemName(item.getItemName());
@@ -213,6 +221,9 @@ public class OrderServiceImpl implements OrderService {
             }
             dto.setOrderItems(itemDTOList);
         }
+
+
+        dto.setTotal(orderTotal);
 
         return dto;
     }
